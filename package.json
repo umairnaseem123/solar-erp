@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "server": "node server/index.js",
+    "simulate": "node scripts/simulate-telemetry.js",
+    "simulate:fault": "node scripts/simulate-telemetry.js --fault",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test server/**/*.test.js",
