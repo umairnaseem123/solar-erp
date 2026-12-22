@@ -1,0 +1,1 @@
+{"functions":{"api/index.js":{"includeFiles":"shared/**"}},"rewrites":[{"source":"/api/(.*)","destination":"/api"}]}
