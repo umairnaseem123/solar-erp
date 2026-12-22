@@ -46,3 +46,4 @@
 @media(max-width:620px){.special-records-head{align-items:flex-start;flex-wrap:wrap}.special-record-actions{width:100%;justify-content:flex-end}}
 .page{animation:pageRise .46s cubic-bezier(.2,.7,.2,1) backwards}
 .toast{bottom:90px}
+.low-stock-warning{margin:0 0 16px;padding:14px 18px;border:1px solid #f5b58f;border-left:5px solid #d9480f;border-radius:10px;background:#fff4ec;color:#7a2a06}.low-stock-warning ul{margin:6px 0 0;padding-left:18px}

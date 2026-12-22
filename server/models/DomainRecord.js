@@ -13,6 +13,9 @@ export const domainFields={
  maintenance:{name:string(true,{maxlength:80}),customer:string(true),issue:string(true),priority:{type:String,enum:['Low','Normal','High','Critical'],required:true},status:string()},
  billing:{name:string(true,{maxlength:80}),customer:string(true),date:date(true),due:date(true),total:number(true),status:string()},
  payments:{name:string(true,{maxlength:80}),party:string(true),date:date(true),method:string(true),amount:number(true),status:string()},
+ quotations:{name:string(true,{maxlength:80}),customer:string(true),date:date(true),amount:number(true),status:string()},
+ suppliers:{name:string(true),email:string(true,{lowercase:true}),phone:string(true),city:string(true),category:string(true),status:string()},
+ plans:{name:string(true),project:string(true),type:string(true),resource:string(true),quantity:number(true),date:date(true),status:string()},
  analytics:{name:string(true),metric:string(true),period:string(true),status:string()},
  reports:{name:string(true),category:string(true),format:string(true),lastRun:date(true),status:string()},
  settings:{name:string(true),value:string(true,{maxlength:500}),scope:string(true),owner:string(true),status:string()}

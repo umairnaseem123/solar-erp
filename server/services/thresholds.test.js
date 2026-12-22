@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {healthAlertFor,parseThresholds,DEFAULT_THRESHOLDS} from './operationalAlerts.js';
+test('company thresholds change when alerts are raised',()=>{const limits=parseThresholds([{name:'healthWarning',value:'90'},{name:'healthCritical',value:'75'}]);assert.equal(healthAlertFor({systemHealth:85},limits).severity,'warning');assert.equal(healthAlertFor({systemHealth:70},limits).severity,'critical')});
+test('invalid thresholds fall back to the defaults',()=>{assert.deepEqual(parseThresholds([{name:'healthWarning',value:'40'},{name:'healthCritical',value:'60'}]),DEFAULT_THRESHOLDS)});

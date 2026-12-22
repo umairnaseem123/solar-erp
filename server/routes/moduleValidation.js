@@ -16,6 +16,9 @@ export const moduleSchemas={
  maintenance:z.object({name:text(80),customer:text(),issue:text(),priority:z.enum(['Low','Normal','High','Critical']),status}),
  billing:z.object({name:text(80),customer:text(),date:text(40),due:text(40),total:z.coerce.number().min(0).max(100000000000),status}),
  payments:z.object({name:text(80),party:text(),date:text(40),method:text(60),amount:z.coerce.number().min(0).max(100000000000),status}),
+ quotations:z.object({name:text(80),customer:text(),date:text(40),amount:z.coerce.number().min(0).max(100000000000),status}),
+ suppliers:z.object({name:text(),email:z.string().email().max(180),phone:text(40),city:text(100),category:text(100),status}),
+ plans:z.object({name:text(),project:text(),type:z.enum(['Milestone','Task','Equipment']),resource:text(),quantity:z.coerce.number().int().min(1).max(1000000),date:text(40),status}),
  analytics:z.object({name:text(),metric:text(100),period:text(80),status}),
  reports:z.object({name:text(),category:text(80),format:z.enum(['PDF','CSV','XLSX','pdf','csv','xlsx']),lastRun:text(40),status}),
  settings:z.object({name:text(),value:text(500),scope:text(100),owner:text(100),status})
