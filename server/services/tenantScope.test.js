@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {telemetryTenantScope} from './tenantScope.js';
+test('technicians and operators without an assigned branch fail closed',()=>{assert.deepEqual(telemetryTenantScope({companyId:'tenant-a',role:'tech'}),{companyId:'tenant-a',branchId:null});assert.deepEqual(telemetryTenantScope({companyId:'tenant-a',role:'operator'}),{companyId:'tenant-a',branchId:null})});
+test('assigned staff telemetry queries remain company and branch scoped',()=>{assert.deepEqual(telemetryTenantScope({companyId:'tenant-a',role:'tech',branchId:'branch-a'}),{companyId:'tenant-a',branchId:'branch-a'})});
+test('administrators retain tenant scope without a branch restriction',()=>{assert.deepEqual(telemetryTenantScope({companyId:'tenant-a',role:'manager'}),{companyId:'tenant-a'})});

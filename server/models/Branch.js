@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({name:{type:String,required:true,trim:true},city:String,companyId:{type:mongoose.Schema.Types.ObjectId,ref:'Company',required:true,index:true},managerId:{type:mongoose.Schema.Types.ObjectId,ref:'User',default:null},status:{type:String,default:'Active'}},{timestamps:true});schema.index({companyId:1,name:1},{unique:true});export default mongoose.models.Branch||mongoose.model('Branch',schema);

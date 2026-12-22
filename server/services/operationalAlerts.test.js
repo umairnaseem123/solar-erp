@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {healthAlertFor} from './operationalAlerts.js';
+test('system health alert policy has explicit warning and critical thresholds',()=>{assert.equal(healthAlertFor({systemHealth:85}),null);assert.equal(healthAlertFor({systemHealth:70}),null);assert.equal(healthAlertFor({systemHealth:69}).severity,'warning');assert.equal(healthAlertFor({systemHealth:50}).severity,'warning');assert.equal(healthAlertFor({systemHealth:49}).severity,'critical')});
+test('invalid telemetry health does not create an alert',()=>{assert.equal(healthAlertFor({systemHealth:'unknown'}),null);assert.equal(healthAlertFor({systemHealth:NaN}),null)});

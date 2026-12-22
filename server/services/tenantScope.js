@@ -1,0 +1,1 @@
+export function telemetryTenantScope(user){const scope={companyId:user.companyId};if(['tech','operator'].includes(String(user.role||'').toLowerCase()))scope.branchId=user.branchId||null;return scope;}

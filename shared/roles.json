@@ -1,0 +1,17 @@
+{
+  "aliases": {
+    "super_admin": "owner",
+    "company_admin": "manager",
+    "branch_manager": "manager",
+    "technician": "tech",
+    "sales": "operator",
+    "viewer": "operator"
+  },
+  "roles": {
+    "owner": {"label":"Owner","admin":true,"modules":["companies","shops","branches","employees","customers","inventory","sales","purchases","projects","installations","maintenance","billing","payments","analytics","reports","settings"],"writes":["companies","shops","branches","employees","customers","inventory","sales","purchases","projects","installations","maintenance","billing","payments","analytics","reports","settings"]},
+    "manager": {"label":"Manager","admin":true,"modules":["companies","shops","branches","employees","customers","inventory","sales","purchases","projects","installations","maintenance","billing","payments","analytics","reports","settings"],"writes":["companies","shops","branches","employees","customers","inventory","sales","purchases","projects","installations","maintenance","billing","payments","analytics","reports","settings"]},
+    "finance": {"label":"Finance","admin":false,"modules":["customers","sales","purchases","billing","payments","analytics","reports"],"writes":["customers","sales","purchases","billing","payments"]},
+    "tech": {"label":"Technician","admin":false,"modules":["inventory","projects","installations","maintenance","analytics","reports"],"writes":["inventory","projects","installations","maintenance"]},
+    "operator": {"label":"Operator","admin":false,"modules":["shops","branches","customers","inventory","sales","purchases","installations","maintenance"],"writes":["shops","customers","inventory","sales","purchases","installations","maintenance"]}
+  }
+}

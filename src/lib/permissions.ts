@@ -1,0 +1,13 @@
+import roleConfig from '../../shared/roles.json';
+import type {ModuleKey} from './data';
+export type AppRole=keyof typeof roleConfig.roles;
+type RoleSpec={label:string;admin:boolean;modules:ModuleKey[];writes:ModuleKey[]};
+const roles=roleConfig.roles as Record<AppRole,RoleSpec>,aliases=roleConfig.aliases as Record<string,AppRole>;
+const roleNormalize=(role:string):AppRole=>{const key=String(role||'operator').toLowerCase().trim().replace(/\s+/g,'_'),canonical=aliases[key]||key;return Object.hasOwn(roles,canonical)?canonical as AppRole:'operator'};
+export const roleLabels:Record<string,string>={...Object.fromEntries(Object.entries(roles).map(([key,value])=>[key,value.label])),...Object.fromEntries(Object.entries(aliases).map(([alias,key])=>[alias,roles[key].label]))};
+export const roleLabel=(role:string)=>roleLabels[String(role||'').toLowerCase()]||roles[roleNormalize(role)].label;
+export const canManagePlatform=(role:string)=>roles[roleNormalize(role)].admin;
+export const canAccessModule=(role:string,key:ModuleKey)=>roles[roleNormalize(role)].modules.includes(key);
+export const getVisibleModules=(role:string)=>roles[roleNormalize(role)].modules;
+export const canWriteModule=(role:string,key:ModuleKey)=>roles[roleNormalize(role)].writes.includes(key);
+export const canDeleteModule=(role:string)=>roles[roleNormalize(role)].admin;

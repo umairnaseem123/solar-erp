@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const userSchema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:100},email:{type:String,required:true,unique:true,lowercase:true,trim:true},passwordHash:{type:String,required:true,select:false},role:{type:String,enum:['owner','manager','finance','tech','operator','super_admin','company_admin','branch_manager','sales','technician','viewer'],default:'operator'},companyId:{type:mongoose.Schema.Types.ObjectId,ref:'Company',required:true,index:true},branchId:{type:mongoose.Schema.Types.ObjectId,ref:'Branch',default:null},isActive:{type:Boolean,default:true},permissions:{type:[String],default:[]},lastLoginAt:Date},{timestamps:true});
+export default mongoose.models.User||mongoose.model('User',userSchema);
