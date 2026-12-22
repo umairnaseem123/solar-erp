@@ -2,6 +2,15 @@
 
 A full-stack SolarPanel ERP starter built with React + TypeScript + Tailwind CSS, Express, MongoDB/Mongoose, REST APIs, JWT authentication, and role-based authorization. The responsive UI follows the supplied SolarPanel login and dashboard references: dark navy navigation, white surfaces, solar-green actions, energy production charts, alerts, and branded login.
 
+## Highlights
+
+- **Quotations:** create price quotes, track them from Draft to Sent to Accepted or Rejected, and see the total quoted value.
+- **Suppliers:** keep vendor contacts, cities and supply categories.
+- **Project Plan:** track milestones, tasks and equipment. Equipment allocated across all projects cannot exceed the stock in Inventory.
+- **Alert thresholds:** set the warning and critical inverter health levels under Settings → Alert thresholds (defaults: 70% and 50%). They apply to new readings.
+- **Customer suggestions:** quotation, project and maintenance forms offer existing customers in a dropdown.
+- **Low stock warning:** the Inventory page lists items with 10 units or fewer.
+
 ## Start locally
 
 Requirements: Node.js 20+, npm, and MongoDB 6+.
@@ -30,13 +39,13 @@ For local demo accounts and sample records, set `SEED_DEMO=true` in development;
 
 **Demo logins** (all use password `solar2026`): `owner@solarpanel.com`, `manager@solarpanel.com`, `finance@solarpanel.com`, `tech@solarpanel.com`, and `operator@solarpanel.com`. Legacy demo alias: `admin@solarpanel.com` (Owner).
 
-There are exactly five primary roles: Owner (16 modules), Manager (16), Finance (7), Technician (6), and Operator (8). Frontend navigation/permissions and backend RBAC both consume the same `shared/roles.json` contract to reduce policy drift. Owner and Manager can access every workspace module. Finance is scoped to customers, sales, purchases, billing, payments, analytics, and reports. Technician is scoped to inventory, projects, installations, maintenance, analytics, and reports. Operator is scoped to shops, branches, customers, inventory, sales, purchases, installations, and maintenance. The dashboard is role-tailored: Finance gets invoice/collections summaries; Technician gets site-health and service workload; Operator gets branch sales, purchase, stock, and installation queues; Owner/Manager see the portfolio view. The dashboard API omits finance totals from Technician and Operator payloads and operational/incident detail from Finance payloads. API middleware enforces both module visibility and write scope; only Owner and Manager can delete records. Technician and Operator records are restricted to their assigned branch; unassigned staff queries fail closed instead of exposing company-wide rows. The login screen has role shortcuts for trying each demo workspace.
+There are exactly five primary roles: Owner (19 modules), Manager (19), Finance (9), Technician (7), and Operator (10). Frontend navigation/permissions and backend RBAC both consume the same `shared/roles.json` contract to reduce policy drift. Owner and Manager can access every workspace module. Finance is scoped to customers, sales, purchases, billing, payments, quotations, suppliers, analytics, and reports. Technician is scoped to inventory, projects, installations, maintenance, project plan, analytics, and reports. Operator is scoped to shops, branches, customers, inventory, sales, purchases, installations, maintenance, quotations, and suppliers. The dashboard is role-tailored: Finance gets invoice/collections summaries; Technician gets site-health and service workload; Operator gets branch sales, purchase, stock, and installation queues; Owner/Manager see the portfolio view. The dashboard API omits finance totals from Technician and Operator payloads and operational/incident detail from Finance payloads. API middleware enforces both module visibility and write scope; only Owner and Manager can delete records. Technician and Operator records are restricted to their assigned branch; unassigned staff queries fail closed instead of exposing company-wide rows. The login screen has role shortcuts for trying each demo workspace.
 
 The browser app has a localStorage-backed demo mode if the API/database is not reachable. Local demo data is stored in the current browser only; it is not a substitute for MongoDB persistence. With API access configured, the UI connects to the REST endpoints.
 
 ## Modules
 
-Dashboard, Super Admin workspace, companies, shops, branches, employees, customers, inventory, sales, purchases, projects, installations, maintenance, billing, payments, analytics, reports, and settings. The operational modules include search, status filters, sorting, pagination, CSV export, create/edit/delete flows, and status/workflow actions. The specialized reports, analytics, and settings screens are tailored to their business purpose rather than using a one-size-fits-all CRUD screen.
+Dashboard, Super Admin workspace, companies, shops, branches, employees, customers, inventory, sales, purchases, projects, installations, maintenance, quotations, suppliers, project plan, billing, payments, analytics, reports, and settings. The operational modules include search, status filters, sorting, pagination, CSV export, create/edit/delete flows, and status/workflow actions. The specialized reports, analytics, and settings screens are tailored to their business purpose rather than using a one-size-fits-all CRUD screen.
 
 ## API outline
 
@@ -51,10 +60,11 @@ Dashboard, Super Admin workspace, companies, shops, branches, employees, custome
 - `GET /api/audit` (Owner/Manager; tenant-scoped audit events)
 - `GET /api/modules/:moduleKey` (supports `search`, `status`, `page`, `limit`, `sort`, `order`)
 - `POST /api/modules/:moduleKey`
+- `GET /api/options/customers` (customer names for form dropdowns)
 - `PUT /api/modules/:moduleKey/:id`
 - `DELETE /api/modules/:moduleKey/:id`
 
-All module routes require a JWT bearer token. The API applies company scope to operational records, branch scope to Technicians and Operators, role restrictions to writes/deletes, per-module Zod and Mongoose validation, safe field cleanup, rate limiting on authentication, Helmet headers, and soft deletes for operational records. Telemetry health below 70% creates a warning incident; below 50% is critical. Repeated readings update the active incident, a healthy reading auto-resolves it, and a partial unique index prevents duplicate active incidents per tenant/branch/site/inverter. Owner, Manager, and assigned-branch Technician users can acknowledge or resolve incidents; these actions enter the audit trail. The dashboard alert center is connected to this API, with a clearly marked browser-local demo fallback. Companies, branches, users, audit events, and each operational area use separate Mongoose collections with typed fields and tenant/user/branch references. To move data created by an older build from the legacy `records` collection, back up MongoDB first, then run `npm run migrate`; the legacy collection is retained as a backup.
+All module routes require a JWT bearer token. The API applies company scope to operational records, branch scope to Technicians and Operators, role restrictions to writes/deletes, per-module Zod and Mongoose validation, safe field cleanup, rate limiting on authentication, Helmet headers, and soft deletes for operational records. By default, telemetry health below 70% creates a warning incident and below 50% is critical; each company can change both levels. Repeated readings update the active incident, a healthy reading auto-resolves it, and a partial unique index prevents duplicate active incidents per tenant/branch/site/inverter. Owner, Manager, and assigned-branch Technician users can acknowledge or resolve incidents; these actions enter the audit trail. The dashboard alert center is connected to this API, with a clearly marked browser-local demo fallback. Companies, branches, users, audit events, and each operational area use separate Mongoose collections with typed fields and tenant/user/branch references. To move data created by an older build from the legacy `records` collection, back up MongoDB first, then run `npm run migrate`; the legacy collection is retained as a backup.
 
 ## AI Copilot
 
